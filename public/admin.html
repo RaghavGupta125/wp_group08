@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Admin dashboard for Bus Tracker — manage buses, routes, and simulation.">
+  <title>Admin Dashboard — Bus Tracker</title>
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-brand-icon">🚌</span>
+      <span>CityBus</span>
+    </div>
+    <div class="nav-center">
+      <a href="/index.html" class="nav-link">Departures</a>
+      <a href="/admin.html" class="nav-link active">Admin Panel</a>
+    </div>
+    <div class="nav-right">
+      <!-- Populated by role.js -->
+    </div>
+  </nav>
+
+  <!-- Access Guard Overlay -->
+  <div id="access-guard" style="display:none; position:fixed; inset:0; background:rgba(7,7,13,0.95); backdrop-filter:blur(8px); z-index:500; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px;">
+    <div style="font-size:3rem;">🔒</div>
+    <div style="font-family:var(--font-display); font-size:1.5rem; font-weight:700; color:var(--accent-gold); text-transform:uppercase; letter-spacing:2px;">Admin Access Only</div>
+    <div style="color:var(--text-muted); font-size:0.95rem;">Please log in to access the admin dashboard.</div>
+    <a href="/login.html" class="btn btn-sm" style="margin-top:8px;">Go to Login</a>
+  </div>
+
+  <div class="container admin-page" id="admin-content">
+    <!-- Header -->
+    <div class="admin-header">
+      <div>
+        <div class="admin-page-label">Control Center</div>
+        <h1 class="admin-title">Dashboard</h1>
+        <p class="admin-subtitle">Manage buses, routes, and simulation controls</p>
+      </div>
+      <div class="admin-actions">
+        <!-- Add bus removed as per request -->
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid" id="stats-grid">
+      <div class="stat-card gold">
+        <div class="stat-icon">🚌</div>
+        <div class="stat-value" id="stat-total">0</div>
+        <div class="stat-label">Total Buses</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-icon">➤</div>
+        <div class="stat-value" id="stat-active">0</div>
+        <div class="stat-label">In Transit</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-icon">⚠</div>
+        <div class="stat-value" id="stat-delayed">0</div>
+        <div class="stat-label">Delayed</div>
+      </div>
+      <div class="stat-card blue">
+        <div class="stat-icon">✓</div>
+        <div class="stat-value" id="stat-completed">0</div>
+        <div class="stat-label">Completed</div>
+      </div>
+    </div>
+
+    <!-- Bus Table -->
+    <div class="admin-table-wrapper">
+      <div class="admin-table-topbar">
+        <div class="admin-table-title">All Buses</div>
+      </div>
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Bus Number</th>
+            <th>Route</th>
+            <th>Departure</th>
+            <th>Status</th>
+            <th>GPS</th>
+            <th>Delay</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="bus-table-body">
+          <tr>
+            <td colspan="7" style="text-align:center; padding:40px; color:var(--text-muted);">
+              <div class="spinner" style="margin:0 auto 12px;"></div>
+              Loading buses...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+
+    <!-- Notice Management -->
+    <div class="admin-table-wrapper" style="margin-top: 2rem;">
+      <div class="admin-table-topbar">
+        <div class="admin-table-title">Notices</div>
+      </div>
+      <div style="padding: 1rem;">
+        <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+          <input type="text" id="notice-title" placeholder="Notice Title (e.g. Extra Bus Added)" class="form-input" style="flex: 1;">
+          <input type="text" id="notice-message" placeholder="Notice Message" class="form-input" style="flex: 2;">
+          <button class="btn btn-primary" onclick="createNotice()">Add Notice</button>
+        </div>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Message</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="notice-table-body">
+            <tr>
+              <td colspan="4" style="text-align:center; padding:20px; color:var(--text-muted);">
+                Loading notices...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Route Management Removed as per request -->
+
+    <!-- Simulation Controls -->
+    <div class="sim-panel">
+      <div class="sim-title">⚙️ Simulation Controls</div>
+      <div class="sim-controls">
+        <button class="btn btn-primary" onclick="syncWithWebsite()" id="sync-btn" style="background: var(--accent-blue);">🌐 Sync with Website</button>
+        <button class="btn btn-danger" onclick="resetSimulation()" id="reset-btn">🔄 Reset All Simulations</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modals Removed as per request -->
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="/js/utils.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/role.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
